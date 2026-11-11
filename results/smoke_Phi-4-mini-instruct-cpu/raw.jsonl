@@ -1,0 +1,1 @@
+{"id": "d0000", "attempt": 1, "model": "Phi-4-mini-instruct-cpu", "ts": "2026-11-06T15:16:48.427524+00:00", "latency_ms": 282.3371000122279, "status": 400, "error": "BadRequestError: Error code: 400 - This model is not available."}

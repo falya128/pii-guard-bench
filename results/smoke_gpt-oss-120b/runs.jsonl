@@ -1,0 +1,2 @@
+{"run_id": "smoke_gpt-oss-120b", "guard": "llm", "model": "gpt-oss-120b", "split": "dev", "prompt": "guard_v1", "temperature": 0.0, "max_tokens": 1024, "extra": {}, "max_attempts": 1, "started": "2026-11-07T00:16:17", "n_todo": 1, "n_done_before": 0}
+{"run_id": "smoke_gpt-oss-120b", "finished": "2026-11-07T00:16:21", "http_requests": 1}

@@ -1,0 +1,1 @@
+{"id": "d0000", "attempt": 1, "model": "llm-jp-3.1-8x13b-instruct", "ts": "2026-11-06T15:16:44.432109+00:00", "latency_ms": 287.38940006587654, "status": 400, "error": "BadRequestError: Error code: 400 - This model is not available."}

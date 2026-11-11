@@ -1,0 +1,1 @@
+{"id": "d0000", "attempt": 1, "model": "Qwen3.6-35B-A3B", "ts": "2026-11-06T15:16:52.355005+00:00", "latency_ms": 1080.3306000307202, "status": 400, "error": "BadRequestError: Error code: 400 - This model is not available."}

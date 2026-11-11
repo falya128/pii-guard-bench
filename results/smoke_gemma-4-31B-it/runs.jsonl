@@ -1,0 +1,2 @@
+{"run_id": "smoke_gemma-4-31B-it", "guard": "llm", "model": "gemma-4-31B-it", "split": "dev", "prompt": "guard_v1", "temperature": 0.0, "max_tokens": 1024, "extra": {}, "max_attempts": 1, "started": "2026-11-07T00:16:49", "n_todo": 1, "n_done_before": 0}
+{"run_id": "smoke_gemma-4-31B-it", "finished": "2026-11-07T00:16:50", "http_requests": 1}

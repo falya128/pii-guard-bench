@@ -1,0 +1,1 @@
+{"id": "d0000", "attempt": 1, "model": "gemma-4-31B-it", "ts": "2026-11-06T15:16:50.420578+00:00", "latency_ms": 290.46910000033677, "status": 400, "error": "BadRequestError: Error code: 400 - This model is not available."}
