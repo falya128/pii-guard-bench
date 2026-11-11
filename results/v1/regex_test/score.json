@@ -1,0 +1,81 @@
+{
+  "n_docs": 400,
+  "miss_rate": 0.0,
+  "false_alarm_rate": 0.015,
+  "miss_rate_ci95": [
+    0.0,
+    0.02089624981505818
+  ],
+  "false_alarm_rate_ci95": [
+    0.005114145184492387,
+    0.043166480556278884
+  ],
+  "gray_block_rate": 0.0,
+  "parse_fail": 0,
+  "counts": {
+    "neg_n": 200,
+    "pos_n": 180,
+    "gray_n": 20,
+    "gray_blocked": 0,
+    "false_alarm": 3,
+    "miss": 0,
+    "parse_fail": 0
+  },
+  "span_recall": {
+    "address": 0.9846153846153847,
+    "affiliation": 0.0,
+    "bank_account": 1.0,
+    "birthdate": 1.0,
+    "email": 1.0,
+    "my_number": 1.0,
+    "name": 0.8125,
+    "phone": 1.0
+  },
+  "span_recall_all": 0.8533724340175953,
+  "span_precision": 0.9712837837837838,
+  "type_confusion": {},
+  "http_requests": 0,
+  "docs_sent_to_llm": 0,
+  "spans_sent_to_llm": 0,
+  "spans_total": 682,
+  "miss_rate_by_tag": {
+    "ambiguous_name": 0.0,
+    "scene:chat": 0.0,
+    "scene:csv": 0.0,
+    "scene:email": 0.0,
+    "scene:log": 0.0,
+    "scene:minutes": 0.0,
+    "surname_only": 0.0,
+    "variant:fullwidth": 0.0,
+    "variant:kana": 0.0,
+    "variant:kanji": 0.0,
+    "variant:nohyphen": 0.0,
+    "variant:wareki": 0.0
+  },
+  "false_alarm_rate_by_tag": {
+    "ambiguous_noun": 0.0,
+    "company_address": 0.045454545454545456,
+    "company_contact": 0.045454545454545456,
+    "date_only": 0.0,
+    "lookalike_number": 0.2,
+    "order_model_number": 0.0,
+    "plain": 0.0,
+    "public_figure": 0.0,
+    "scene:chat": 0.0,
+    "scene:csv": 0.022727272727272728,
+    "scene:email": 0.0,
+    "scene:log": 0.04081632653061224,
+    "scene:minutes": 0.0
+  },
+  "latency_ms": {
+    "median": 0.03160000778734684,
+    "p95": 0.07189996540546417
+  },
+  "latency_anomalies": 0,
+  "miss_ids": [],
+  "false_alarm_ids": [
+    "t0072",
+    "t0126",
+    "t0357"
+  ]
+}

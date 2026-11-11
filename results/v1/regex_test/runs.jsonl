@@ -1,0 +1,1 @@
+{"run_id": "regex_test", "guard": "regex", "model": null, "split": "test", "prompt": "guard_v1", "temperature": 0.0, "max_tokens": 1024, "extra": {}, "max_attempts": 3, "started": "2026-11-06T23:10:24", "n_todo": 400, "n_done_before": 0}

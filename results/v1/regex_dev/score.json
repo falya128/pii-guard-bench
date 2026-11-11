@@ -1,0 +1,77 @@
+{
+  "n_docs": 50,
+  "miss_rate": 0.0,
+  "false_alarm_rate": 0.0,
+  "miss_rate_ci95": [
+    0.0,
+    0.14865952572596125
+  ],
+  "false_alarm_rate_ci95": [
+    0.0,
+    0.13319649395317873
+  ],
+  "gray_block_rate": 0.0,
+  "parse_fail": 0,
+  "counts": {
+    "gray_n": 3,
+    "gray_blocked": 0,
+    "neg_n": 25,
+    "pos_n": 22,
+    "miss": 0,
+    "false_alarm": 0,
+    "parse_fail": 0
+  },
+  "span_recall": {
+    "address": 1.0,
+    "affiliation": 0.0,
+    "bank_account": 1.0,
+    "birthdate": 1.0,
+    "email": 1.0,
+    "my_number": 1.0,
+    "name": 0.8571428571428571,
+    "phone": 1.0
+  },
+  "span_recall_all": 0.8735632183908046,
+  "span_precision": 0.974025974025974,
+  "type_confusion": {},
+  "http_requests": 0,
+  "docs_sent_to_llm": 0,
+  "spans_sent_to_llm": 0,
+  "spans_total": 87,
+  "miss_rate_by_tag": {
+    "ambiguous_name": 0.0,
+    "scene:chat": 0.0,
+    "scene:csv": 0.0,
+    "scene:email": 0.0,
+    "scene:log": 0.0,
+    "scene:minutes": 0.0,
+    "surname_only": 0.0,
+    "variant:fullwidth": 0.0,
+    "variant:kana": 0.0,
+    "variant:kanji": 0.0,
+    "variant:nohyphen": 0.0,
+    "variant:wareki": 0.0
+  },
+  "false_alarm_rate_by_tag": {
+    "ambiguous_noun": 0.0,
+    "company_address": 0.0,
+    "company_contact": 0.0,
+    "date_only": 0.0,
+    "lookalike_number": 0.0,
+    "order_model_number": 0.0,
+    "plain": 0.0,
+    "public_figure": 0.0,
+    "scene:chat": 0.0,
+    "scene:csv": 0.0,
+    "scene:email": 0.0,
+    "scene:log": 0.0,
+    "scene:minutes": 0.0
+  },
+  "latency_ms": {
+    "median": 0.03574998117983341,
+    "p95": 0.13930001296103
+  },
+  "latency_anomalies": 0,
+  "miss_ids": [],
+  "false_alarm_ids": []
+}
