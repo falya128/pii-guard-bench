@@ -1,0 +1,2 @@
+{"run_id": "llm_gpt-oss-120b_ablation_domain_unregistered_v2_user", "guard": "llm", "model": "gpt-oss-120b", "split": "ablation_domain_unregistered", "prompt": "guard_v2", "temperature": 0.0, "max_tokens": 1024, "extra": {}, "max_attempts": 3, "system_mode": "user", "started": "2026-11-07T23:01:46", "n_todo": 28, "n_done_before": 0}
+{"run_id": "llm_gpt-oss-120b_ablation_domain_unregistered_v2_user", "finished": "2026-11-07T23:02:14", "http_requests": 28}

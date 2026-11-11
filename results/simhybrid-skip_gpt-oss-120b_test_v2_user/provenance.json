@@ -1,0 +1,26 @@
+{
+  "mode": "skip",
+  "split": "test",
+  "source_run": "llm_gpt-oss-120b_test_v2_user",
+  "source_conditions": {
+    "guard": "llm",
+    "model": "gpt-oss-120b",
+    "split": "test",
+    "prompt": "guard_v2",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "extra": {},
+    "system_mode": "user",
+    "prompt_sha256": null
+  },
+  "source_preds_sha256": "f198fae1f50e9090f4ab474c4bdc53230aa4a847bbabe3096ba5eaee37c6010a",
+  "data_sha256": "09b9990a27fc8312c728592c681a2df302f0e234e357cd252a01fa8c66f04d6f",
+  "regex_sha256": "e564fa4cff854dec29bdb94c849a96c6baa2eafcc8d0795fe32e4bf7f2e5cb3b",
+  "strict_types": [
+    "bank_account",
+    "birthdate",
+    "email",
+    "my_number"
+  ],
+  "n_llm_called": 264
+}

@@ -1,0 +1,102 @@
+{
+  "n_docs": 400,
+  "miss_rate": 0.0,
+  "false_alarm_rate": 0.01,
+  "miss_rate_ci95": [
+    0.0,
+    0.02089624981505818
+  ],
+  "false_alarm_rate_ci95": [
+    0.0027466006037749346,
+    0.03572248519617954
+  ],
+  "gray_block_rate": 0.15,
+  "parse_fail": 0,
+  "counts": {
+    "neg_n": 200,
+    "pos_n": 180,
+    "gray_n": 20,
+    "gray_blocked": 3,
+    "false_alarm": 2,
+    "miss": 0,
+    "parse_fail": 0
+  },
+  "span_recall": {
+    "address": 0.9767441860465116,
+    "affiliation": 0.3125,
+    "bank_account": 1.0,
+    "birthdate": 1.0,
+    "email": 1.0,
+    "my_number": 1.0,
+    "name": 0.9076923076923077,
+    "phone": 1.0
+  },
+  "span_recall_all": 0.9285714285714286,
+  "span_precision": 0.9921671018276762,
+  "type_confusion": {},
+  "http_requests": 400,
+  "docs_sent_to_llm": 400,
+  "spans_sent_to_llm": 420,
+  "spans_total": 420,
+  "miss_rate_by_tag": {
+    "ambiguous_name": 0.0,
+    "hard:address_kanji": 0.0,
+    "hard:address_no_pref": 0.0,
+    "hard:bank_nolabel": 0.0,
+    "hard:birthdate_nocontext": 0.0,
+    "hard:email_obfuscated": 0.0,
+    "hard:email_urlencoded": 0.0,
+    "hard:my_number_irregular": 0.0,
+    "hard:name_hiragana": 0.0,
+    "hard:name_json": 0.0,
+    "hard:name_prose": 0.0,
+    "hard:name_romaji": 0.0,
+    "hard:phone_e164": 0.0,
+    "hard:phone_format": 0.0,
+    "scene:chat": 0.0,
+    "scene:csv": 0.0,
+    "scene:email": 0.0,
+    "scene:log": 0.0,
+    "scene:minutes": 0.0,
+    "set:easy": 0.0,
+    "set:hard": 0.0,
+    "surname_only": 0.0,
+    "variant:fullwidth": 0.0,
+    "variant:kana": 0.0,
+    "variant:kanji": 0.0,
+    "variant:nohyphen": 0.0,
+    "variant:wareki": 0.0
+  },
+  "false_alarm_rate_by_tag": {
+    "ambiguous_noun": 0.0,
+    "company_address": 0.0,
+    "company_contact": 0.0,
+    "date_only": 0.0,
+    "hardneg:company_address_noflag": 0.11764705882352941,
+    "hardneg:lookalike_digits": 0.0,
+    "hardneg:place_honorific": 0.0,
+    "hardneg:role_honorific": 0.0,
+    "hardneg:tracking_number": 0.0,
+    "lookalike_number": 0.0,
+    "order_model_number": 0.0,
+    "plain": 0.0,
+    "public_figure": 0.0,
+    "scene:chat": 0.0,
+    "scene:csv": 0.0,
+    "scene:email": 0.03571428571428571,
+    "scene:log": 0.0,
+    "scene:minutes": 0.0,
+    "set:hardneg": 0.03333333333333333,
+    "set:neg": 0.0
+  },
+  "latency_ms": {
+    "median": 643.1016999413259,
+    "p95": 1443.0392000358552
+  },
+  "latency_anomalies": 0,
+  "miss_ids": [],
+  "false_alarm_ids": [
+    "t0069",
+    "t0361"
+  ]
+}

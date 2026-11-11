@@ -1,0 +1,2 @@
+{"run_id": "llm_gpt-oss-120b_dev_v2_user_effortlow", "guard": "llm", "model": "gpt-oss-120b", "split": "dev", "prompt": "guard_v2", "temperature": 0.0, "max_tokens": 1024, "extra": {"reasoning_effort": "low"}, "max_attempts": 3, "system_mode": "user", "started": "2026-11-07T22:52:32", "n_todo": 50, "n_done_before": 0}
+{"run_id": "llm_gpt-oss-120b_dev_v2_user_effortlow", "finished": "2026-11-07T22:53:02", "http_requests": 50}

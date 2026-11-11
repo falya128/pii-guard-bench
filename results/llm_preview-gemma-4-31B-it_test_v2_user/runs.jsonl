@@ -1,0 +1,2 @@
+{"run_id": "llm_preview-gemma-4-31B-it_test_v2_user", "guard": "llm", "model": "preview/gemma-4-31B-it", "split": "test", "prompt": "guard_v2", "temperature": 0.0, "max_tokens": 4096, "extra": {}, "max_attempts": 3, "system_mode": "user", "started": "2026-11-07T12:35:33", "n_todo": 400, "n_done_before": 0}
+{"run_id": "llm_preview-gemma-4-31B-it_test_v2_user", "finished": "2026-11-07T12:40:59", "http_requests": 400}
