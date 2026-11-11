@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# ドメイン差し替え実験の初回分：差し替え先の1つが実在ドメインだったため公開しない（未登録ドメインでやり直した unregistered を公開する）
+data/ablation_domain_fictional.jsonl
+results/*ablation_domain_fictional*/

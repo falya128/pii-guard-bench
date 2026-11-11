@@ -1,0 +1,8 @@
+# データ・結果は改行を含めてバイト単位で固定する（core.autocrlf=true の環境で clone しても変換しない）。
+# data/*.jsonl は gen_data.py の出力と cmp で一致することを確認しているため、変換されると再現確認が失敗する
+*.jsonl -text
+*.json  -text
+*.png   binary
+# 固定した正規表現（run.py が regex_sha256 として記録）とデータ生成スクリプトは CRLF のまま固定する
+src/guards/regex_guard.py -text
+src/gen_data.py           -text
