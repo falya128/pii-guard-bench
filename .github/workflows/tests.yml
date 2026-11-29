@@ -8,7 +8,9 @@ on:
 
 jobs:
   unittest:
-    runs-on: ubuntu-latest
+    # data/*.jsonl は Windows で生成した。Faker の date_time_ad（生年月日）は Windows では randint、
+    # それ以外では uniform で秒数を選ぶため、Linux・macOS では同じ seed でも再生成の結果が一致しない
+    runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
