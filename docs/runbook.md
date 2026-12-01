@@ -37,7 +37,7 @@
 
 | 対象 | 状態 | 確認方法 |
 |---|---|---|
-| データ v2（`data/dev.jsonl`, `data/test.jsonl`） | 固定 | 下のコマンドで同じものが再生成される（生年月日の基準日は `REF_DATE` で固定。Faker 40.44.0） |
+| データ v2（`data/dev.jsonl`, `data/test.jsonl`） | 固定 | Windows で下のコマンドを実行すると同じものが再生成される（生年月日の基準日は `REF_DATE` で固定。Faker 40.44.0）。Linux では一致しない（下の注意） |
 | 正規表現（`src/guards/regex_guard.py`。データ v1 の時点で固定したので「v1」と呼ぶ） | 判定ロジックを固定 | v1 データの dev の誤りだけを見て調整した。v2 データを見てからは判定を変えていない（v2 データでの最初の実行 `results/regex_dev`・`results/regex_test`（2026-11-06 23:19、日本時間）の判定を、今のコードで全件そのまま再現できる。`regex_test` は回帰テストで確認） |
 | 判定ルール（`docs/labeling_rules.md`） | 固定（採点の扱いを1点変更。記録済みの結果は不変。判定ルール §5 の補足） | 変更する場合は、日付と理由を記録に残す |
 
@@ -51,6 +51,10 @@ python -c "import filecmp as f;print(all(f.cmp(f'regen_tmp/{s}.jsonl',f'data/{s}
 
 以前は、生年月日を Faker の `date_of_birth`（実行した日が基準）で作っていたため、生成した日以外に実行すると生年月日が1日ずれていた。
 基準日を固定した後の再生成も、`data/` のファイルとバイト単位で一致する（回帰テストで確認）。
+
+再生成が一致するのは Windows だけである。`data/` のファイルは Windows で生成した。Faker の `date_time_ad`（生年月日）は、Windows では `randint`、それ以外の OS では `uniform` で秒数を選ぶ。そのため Linux では生年月日の値が変わり、後に続く乱数もずれて、生年月日を含まない文書も変わる（2026-11-29 に Docker の Python 3.12・3.14 で確認）。
+macOS は Faker のコードでは Linux と同じ側の処理になる（macOS では動かしていない）。
+回帰テストの `test_test_split`・`test_dev_split` も Windows 以外では失敗するので、GitHub Actions は Windows で実行している。`data/attack.jsonl` の再生成（`src/gen_attack.py`）は Linux でも一致した。
 
 プロンプトは、dev だけを使って調整する。test の結果を見てからプロンプトを変えた場合は、新しい版（`guard_v2` など）として test を取り直し、両方の結果を報告する。
 

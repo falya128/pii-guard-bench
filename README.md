@@ -132,7 +132,7 @@ python src/run.py --guard llm --model gpt-oss-120b --split dev --prompt guard_v2
 python -m unittest discover -s tests -v
 ```
 
-固定したもの（データ・正規表現・採点）が変わっていないことと、実験用スクリプトの送信・再開の動きを、偽APIサーバーを立てて確かめます。push と PR のたびに GitHub Actions でも実行します。
+固定したもの（データ・正規表現・採点）が変わっていないことと、実験用スクリプトの送信・再開の動きを、偽APIサーバーを立てて確かめます。push と PR のたびに GitHub Actions（Windows）でも実行します。Windows 以外ではデータの再生成のテスト2件が失敗します（[データの再生成は Windows でだけ一致する](#データの再生成は-windows-でだけ一致する)）。
 `openai` を読み込めない環境では、送信まわりのテストが「skipped」になり、その部分は確認できていません。
 
 ## 用語
@@ -202,6 +202,13 @@ test の構成です。
 会社名・銀行名・住所の注意を含む詳しい説明は [data/README.md](data/README.md) にあります。
 
 APIの応答の記録（`results/*/raw.jsonl`）には、モデルが自分で書いた文章（実在する銀行名が出てくる架空の依頼文など）も入っています。
+
+### データの再生成は Windows でだけ一致する
+
+`data/test.jsonl`・`data/dev.jsonl` は Windows で生成しました。Linux で同じ seed から作り直すと、同じファイルにはなりません。
+生年月日を作る Faker の `date_time_ad` が、Windows では `randint`、それ以外の OS では `uniform` で秒数を選ぶためです。生年月日の値が変わるうえ、その後に続く乱数もずれるので、生年月日を含まない文書も変わります。macOS も Faker のコードでは Linux と同じ側の処理になります（macOS では動かしていません）。
+このため Windows 以外では、回帰テストのうちデータを作り直して比べる2件（`test_test_split`・`test_dev_split`）が失敗します。攻撃を混ぜたデータ（`data/attack.jsonl`）の再生成は、Linux でも一致しました。
+実験と集計は `data/` に固定したファイルを読むので、結果の数字はこの影響を受けません。
 
 ### 結論を左右する限界
 
