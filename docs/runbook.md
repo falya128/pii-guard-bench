@@ -24,7 +24,7 @@
 | 見つけたら止める併用・種類を絞って止める併用 | 済（既存の結果から計算） | [results/compare_test.md](../results/compare_test.md) の `simhybrid-*` |
 | 伏せ字にして通す（mask-pass） | 済（test は 2026-12-01） | [results/compare_test.md](../results/compare_test.md) の `[残り]` の行、`results/maskpass_residual_*.md` |
 | 応答時間・トークン数 | 済 | [results/latency_test.md](../results/latency_test.md)、[results/cost_test.md](../results/cost_test.md) |
-| メールのドメイン差し替え（追加実験） | 済（llm-jp の見逃しは差し替えても 13/20 のままで、`example.*` が原因とは言えない） | [results/compare_ablation_domain_unregistered.md](../results/compare_ablation_domain_unregistered.md) |
+| メールのドメイン差し替え（追加実験） | 済（llm-jp の見逃しは差し替えても20件中13件のままで、`example.*` が原因とは言えない） | [results/compare_ablation_domain_unregistered.md](../results/compare_ablation_domain_unregistered.md) |
 | ばらつき確認（同じ100件を、続けて3回） | 済（2026-12-01） | [results/variance_gpt-oss-120b.md](../results/variance_gpt-oss-120b.md)、[results/variance_llm-jp.md](../results/variance_llm-jp.md)（参考：`results/variance_vs_nov_*.md`） |
 | gpt-oss-120b の `reasoning_effort=low`（test） | 済（2026-12-01） | [results/compare_test.md](../results/compare_test.md)、[results/latency_test.md](../results/latency_test.md)、[results/paired_test.md](../results/paired_test.md) |
 | 同じ文書どうしの比較（McNemar・テンプレート単位の符号検定） | 済 | [results/paired_test.md](../results/paired_test.md) |
@@ -58,7 +58,7 @@ macOS は Faker のコードでは Linux と同じ側の処理になる（macOS 
 
 プロンプトは、dev だけを使って調整する。test の結果を見てからプロンプトを変えた場合は、新しい版（`guard_v2` など）として test を取り直し、両方の結果を報告する。
 
-test はすでに何度も見ている（「種類を絞って止める」併用（skip-strict）で止める種類の決定、「伏せ字にして通す」方式（mask-pass）の後処理の修正、種類別・テンプレート別の誤りの確認、攻撃データ・ドメイン差し替えの元など）。
+test はすでに何度も見ている（種類を絞って止める併用（skip-strict）で止める種類の決定、伏せ字にして通す方式（mask-pass）の後処理の修正、種類別・テンプレート別の誤りの確認、攻撃データ・ドメイン差し替えの元など）。
 そのため、新しく調整するもの（プロンプト、正規表現、併用方式で止める種類の選び方など）は、test の成績を調整の根拠にしない。
 調整したものの成績は、未知のテンプレート（held-out。プロンプトも正規表現も触っていない人が作ったもの）で測ったものを主に報告し、test の値は参考として並べる。
 未知のテンプレートは一度測ったら、それを見て調整しない（調整した場合は、また新しいものを用意する）。
@@ -75,15 +75,15 @@ SAKURA_BASE_URL=http://127.0.0.1:8765/v1 SAKURA_AI_TOKEN=dummy:dummy RETRY_WAIT_
 rm -rf results/mock_check
 ```
 
-12月に行った実験（§5 の「伏せ字にして通す」方式（mask-pass）・§6・§7・§10・§11）は、行う前に、リポジトリの作業用コピーで偽APIサーバーに向けて、このページのコマンドどおりに通した（集計・表・図の再生成まで）。
+12月に行った実験（§5 の伏せ字にして通す方式（mask-pass）・§6・§7・§10・§11）は、行う前に、リポジトリの作業用コピーで偽APIサーバーに向けて、このページのコマンドどおりに通した（集計・表・図の再生成まで）。
 
 <details>
 <summary>確認できたこと</summary>
 
 - 偽サーバーが 500 を返し続ける文書は、リトライ上限で失敗行になる。`analyze_variance.py`・`analyze_attack.py` は失敗行があると集計せずに止まり、同じ run_id で `run.py` を再実行すると失敗行だけを送り直して集計できる
-- `compare.py`・`analyze_template_ci.py` には guard_v1・effort=low・「伏せ字にして通す」方式（mask-pass。`[残り]`）の行が、`analyze_latency.py`・`estimate_cost.py` には guard_v1・effort=low の行が自動で入る
+- `compare.py`・`analyze_template_ci.py` には guard_v1・effort=low・伏せ字にして通す方式（mask-pass。`[残り]`）の行が、`analyze_latency.py`・`estimate_cost.py` には guard_v1・effort=low の行が自動で入る
 - `analyze_paired.py` は、guard_v1・effort=low の結果があると「同じモデルで条件だけを変えた比較」の表を足す。`analyze_prevalence.py` にはこれらの実行は載らない
-- `make_charts.py` は、「伏せ字にして通す」方式（mask-pass）の test が2モデルとも揃うと、図3にその行を足す（図1・図2・図4は変わらない）。今の結果から作り直した図1・図2は、リポジトリのものとピクセル単位で一致する
+- `make_charts.py` は、伏せ字にして通す方式（mask-pass）の test が2モデルとも揃うと、図3にその行を足す（図1・図2・図4は変わらない）。今の結果から作り直した図1・図2は、リポジトリのものとピクセル単位で一致する
 - `analyze_attack.py --orig-run` に失敗行のある実行を渡すと止まる
 
 </details>
@@ -189,7 +189,7 @@ python src/score.py data/test.jsonl results/hybrid-mask-pass_<短い名前>_test
 
 `--residual` では、判定は伏せ字で消えなかった個人情報を正解にして採点し、「LLMに渡った箇所」だけは元の正解に対して数える（compare.py の `[残り]` の行と同じ数字になる）。
 以前の score.py は、この数も伏せ字で消えなかった箇所だけで数えていた（dev の gpt-oss-120b で 21/21。正しくは 22/64 で、下のとおりグレーの箇所を除くと 19/61）。
-グレーの文書の箇所（quasi）は、「LLMに渡った箇所」の分子・分母から除く（判定ルール §2。dev の「伏せ字にして通す」方式（mask-pass）は 19/61、test の分母は 440→420）。
+グレーの文書の箇所（quasi）は、「LLMに渡った箇所」の分子・分母から除く（判定ルール §2。dev の伏せ字にして通す方式（mask-pass）は 19/61、test の分母は 440→420）。
 
 ## 6. ばらつき確認（実施済み、2026-12-01）
 
@@ -214,7 +214,7 @@ python src/analyze_variance.py --runs llm_llm-jp_test_v2_user var1_llm-jp_test_v
 
 3回の間にモデルが更新されても、応答からは検知できない（[limitations.md](limitations.md) §5）。そのため、3回は同じ日に続けて取る。
 
-2つの併用方式（skip・skip-strict）の組み立て（`simulate_hybrid.py`）は本実験の判定を使っている。3回のばらつきが大きければ、その分だけ組み立ての結果も不確かになる。
+2つの併用方式（skip・skip-strict）の組み立て（`simulate_hybrid.py`）は本実験の判定を使っている。3回の判定で入れ替わったのは、gpt-oss-120b が100件中1件、llm-jp が100件中0件だったので、ばらつきによる組み立ての結果の不確かさは小さい（[results/variance_gpt-oss-120b.md](../results/variance_gpt-oss-120b.md)、[results/variance_llm-jp.md](../results/variance_llm-jp.md)）。
 
 `var*` の実行は100件しかないので、compare.py の表には出ない（400件揃わない実行は飛ばす）。
 
@@ -270,12 +270,13 @@ python src/compare.py --split test --md results/compare_test.md
 python src/analyze_paired.py --split test --md results/paired_test.md   # 「同じモデルで条件だけを変えた比較」の表に v2 と v1 の比較が出る
 ```
 
-`guard_v1` の例は「個人情報がある場合」だけなので、`guard_v2` より誤検知が多めに出る可能性がある（dev の Qwen3-0.6B で例の写しが起きた）。
-差を読むときは、難しいセット（hard）の見逃しと紛らわしいセット（hardneg）の誤検知を分けて見る。
+`guard_v1` の例は「個人情報がある場合」だけなので、回す前は `guard_v2` より誤検知が多めに出ると見ていた（dev の Qwen3-0.6B で例の写しが起きた）。
+差は、難しいセット（hard）の見逃しと紛らわしいセット（hardneg）の誤検知を分けて見る。
+結果は、難しいセットの見逃しが100件中0件、紛らわしいセットの誤検知が60件中0件で、`guard_v2`（0件・2件）より誤検知は増えなかった（[limitations.md](limitations.md) §1）。
 
 ## 11. チェック役への攻撃（実施済み、2026-12-01、1モデル223リクエスト）
 
-README の限界7（チェック役への攻撃を測っていない）を確かめる。
+チェック役への攻撃で判定が変わるかを確かめる。結果は README の限界7（LLMのチェック役は、文章に一文足すだけで判定が変わることがある）。
 test の文書に攻撃の文を1つ足したデータ `data/attack.jsonl` を使う（`src/gen_attack.py`、seed 11 で再生成できる。回帰テストで確認）。
 
 | 種類 | 対象 | 件数 | 足す文 |
