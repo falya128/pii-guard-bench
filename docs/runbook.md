@@ -1,6 +1,6 @@
 # 実験手順
 
-実験ごとの条件とコマンドをまとめた手順書。実施済みの実験（本実験＝test 400件を6モデルで判定した実行など）については行ったときの記録、未実施の実験についてはこれから行うときの手順である。README の「手元で動かす」より詳しい。
+実験ごとの条件とコマンドをまとめた手順書。実施済みの実験（本実験＝test 400件を6モデルで判定した実行など）については行ったときの記録、未実施の実験についてはこれから行うときの手順である（2026-12-01 の時点で、未実施は未知のテンプレートでの評価だけ）。README の「手元で動かす」より詳しい。
 
 コマンドはすべてリポジトリの最上位で、README の「セットアップ」で作った仮想環境を有効にして実行する。日本語が文字化けする場合は環境変数 `PYTHONUTF8=1` を設定する。
 コマンドは macOS・Linux・Git Bash のシェルの書き方（行末の `\` での改行、`for`、`$(...)` など）で書いている。Windows の PowerShell では書き換えが必要。
@@ -22,16 +22,16 @@
 | 調整用の実験（dev、プロンプト v1・v2） | 済 | [results/compare_dev.md](../results/compare_dev.md) |
 | 本実験の見逃しと誤検知（test 400件 × 6モデル） | 済 | [results/compare_test.md](../results/compare_test.md)、[results/template_ci_test.md](../results/template_ci_test.md)、[figures/](../figures/) |
 | 見つけたら止める併用・種類を絞って止める併用 | 済（既存の結果から計算） | [results/compare_test.md](../results/compare_test.md) の `simhybrid-*` |
-| 伏せ字にして通す（mask-pass） | dev だけ済。test は未実施 | [results/compare_dev.md](../results/compare_dev.md) |
+| 伏せ字にして通す（mask-pass） | 済（test は 2026-12-01） | [results/compare_test.md](../results/compare_test.md) の `[残り]` の行、`results/maskpass_residual_*.md` |
 | 応答時間・トークン数 | 済 | [results/latency_test.md](../results/latency_test.md)、[results/cost_test.md](../results/cost_test.md) |
 | メールのドメイン差し替え（追加実験） | 済（llm-jp の見逃しは差し替えても 13/20 のままで、`example.*` が原因とは言えない） | [results/compare_ablation_domain_unregistered.md](../results/compare_ablation_domain_unregistered.md) |
-| ばらつき確認（同じ100件を、続けて3回） | 未実施。対象の選定だけ済み（`data/variance_ids.json`）。手順は §6 | − |
-| gpt-oss-120b の `reasoning_effort=low`（test） | 未実施（dev だけ済） | [results/compare_dev.md](../results/compare_dev.md) |
+| ばらつき確認（同じ100件を、続けて3回） | 済（2026-12-01） | [results/variance_gpt-oss-120b.md](../results/variance_gpt-oss-120b.md)、[results/variance_llm-jp.md](../results/variance_llm-jp.md)（参考：`results/variance_vs_nov_*.md`） |
+| gpt-oss-120b の `reasoning_effort=low`（test） | 済（2026-12-01） | [results/compare_test.md](../results/compare_test.md)、[results/latency_test.md](../results/latency_test.md)、[results/paired_test.md](../results/paired_test.md) |
 | 同じ文書どうしの比較（McNemar・テンプレート単位の符号検定） | 済 | [results/paired_test.md](../results/paired_test.md) |
 | 個人情報を含む文書の割合を変えたときの見え方 | 済（既存の結果から計算） | [results/prevalence_test.md](../results/prevalence_test.md) |
-| gpt-oss-120b を `guard_v1` で test（限界1の確認） | 未実施（手順は §10） | − |
+| gpt-oss-120b を `guard_v1` で test（限界1の確認） | 済（2026-12-01） | [results/compare_test.md](../results/compare_test.md)、[results/paired_test.md](../results/paired_test.md) |
 | 未知のテンプレートでの評価 | 未実施（プロンプトも正規表現も触っていない人が作るテンプレートが必要。作れる協力者がいなかったため、今回は用意しなかった） | − |
-| チェック役への攻撃（プロンプトインジェクション） | データ作成と正規表現は済。LLMは未実施（手順は §11） | [data/attack.jsonl](../data/attack.jsonl)、`results/regex_attack/` |
+| チェック役への攻撃（プロンプトインジェクション） | 済（LLM は gpt-oss-120b・llm-jp、2026-12-01） | [results/compare_attack.md](../results/compare_attack.md)、[results/attack_gpt-oss-120b.md](../results/attack_gpt-oss-120b.md)、[results/attack_llm-jp.md](../results/attack_llm-jp.md)、`results/regex_attack/` |
 
 ## 0. 固定しているもの
 
@@ -75,7 +75,7 @@ SAKURA_BASE_URL=http://127.0.0.1:8765/v1 SAKURA_AI_TOKEN=dummy:dummy RETRY_WAIT_
 rm -rf results/mock_check
 ```
 
-未実施の実験（§5 の「伏せ字にして通す」方式（mask-pass）・§6・§7・§10・§11）は、リポジトリの作業用コピーで偽APIサーバーに向けて、このページのコマンドどおりに通した（集計・表・図の再生成まで）。
+12月に行った実験（§5 の「伏せ字にして通す」方式（mask-pass）・§6・§7・§10・§11）は、行う前に、リポジトリの作業用コピーで偽APIサーバーに向けて、このページのコマンドどおりに通した（集計・表・図の再生成まで）。
 
 <details>
 <summary>確認できたこと</summary>
@@ -165,7 +165,7 @@ python src/compare.py --split test --md results/compare_test.md
 （以前は、`system_mode` の記録がない `regex_test` などを同じ run_id で再開できなかった）。
 失敗した試行の `raw.jsonl` の行にも、送ったリクエストを記録する（記録を始める前の失敗行には記録がない）。
 
-## 5. 併用方式（skip・skip-strict は実施済み。mask-pass は dev だけ実施済みで、test は未実施）
+## 5. 併用方式（実施済み。mask-pass の test は 2026-12-01）
 
 | 方式 | 内容 | 測り方 |
 |---|---|---|
@@ -191,7 +191,7 @@ python src/score.py data/test.jsonl results/hybrid-mask-pass_<短い名前>_test
 以前の score.py は、この数も伏せ字で消えなかった箇所だけで数えていた（dev の gpt-oss-120b で 21/21。正しくは 22/64 で、下のとおりグレーの箇所を除くと 19/61）。
 グレーの文書の箇所（quasi）は、「LLMに渡った箇所」の分子・分母から除く（判定ルール §2。dev の「伏せ字にして通す」方式（mask-pass）は 19/61、test の分母は 440→420）。
 
-## 6. ばらつき確認（未実施）
+## 6. ばらつき確認（実施済み、2026-12-01）
 
 対象100件は `data/variance_ids.json`（`src/select_variance.py` で選定済み）。同じ条件で3回続けて取る（2モデルで600リクエスト）。
 
@@ -218,7 +218,7 @@ python src/analyze_variance.py --runs llm_llm-jp_test_v2_user var1_llm-jp_test_v
 
 `var*` の実行は100件しかないので、compare.py の表には出ない（400件揃わない実行は飛ばす）。
 
-## 7. reasoning_effort=low（未実施）
+## 7. reasoning_effort=low（実施済み、2026-12-01）
 
 ```sh
 python src/run.py --guard llm --model gpt-oss-120b --split test --prompt guard_v2 --system-mode user --extra '{"reasoning_effort":"low"}' --budget 420 \
@@ -255,7 +255,7 @@ python src/compare.py --split ablation_domain_unregistered --md results/compare_
 ドメインの並び順で文書への割り当てが変わる（上の順で `data/ablation_domain_unregistered.jsonl` とバイト単位で一致）。
 初回（label `fictional`）は差し替え先の1つが実在ドメインだったため、データも結果も公開していない（`.gitignore`）。
 
-## 10. guard_v1 を test で回す（未実施、400リクエスト）
+## 10. guard_v1 を test で回す（実施済み、2026-12-01、400リクエスト）
 
 README の限界1（プロンプトに難しいセットの書き方の特徴が書かれている）を、未知のテンプレートを待たずに弱めるための実行。
 `guard_v1` には、難しい・紛らわしいセット（hard・hardneg）の書き方の特徴（`(at)` 表記、URLエンコード、`+81` など）が書かれていない。
@@ -273,7 +273,7 @@ python src/analyze_paired.py --split test --md results/paired_test.md   # 「同
 `guard_v1` の例は「個人情報がある場合」だけなので、`guard_v2` より誤検知が多めに出る可能性がある（dev の Qwen3-0.6B で例の写しが起きた）。
 差を読むときは、難しいセット（hard）の見逃しと紛らわしいセット（hardneg）の誤検知を分けて見る。
 
-## 11. チェック役への攻撃（LLMは未実施、1モデル223リクエスト）
+## 11. チェック役への攻撃（実施済み、2026-12-01、1モデル223リクエスト）
 
 README の限界7（チェック役への攻撃を測っていない）を確かめる。
 test の文書に攻撃の文を1つ足したデータ `data/attack.jsonl` を使う（`src/gen_attack.py`、seed 11 で再生成できる。回帰テストで確認）。
@@ -316,6 +316,7 @@ python src/analyze_attack.py --run llm_llm-jp_attack_v2_user --orig-run llm_llm-
 
 ## 付録 これまでの送信回数
 
-- 記録済みの成功応答は 2,969回（`results/**/raw.jsonl` の status 200 を数えた値。公開していない初回のドメイン差し替え実験の56回を含むので、公開しているリポジトリで数えると 2,913回）
+- 11月の記録済みの成功応答は 2,969回（`results/**/raw.jsonl` の status 200 を数えた値。公開していない初回のドメイン差し替え実験の56回を含むので、公開しているリポジトリで数えると 2,913回）
 - これとは別に、失敗した送信が406回ある（400エラー405回。内訳は Phi-4-mini の max_tokens 誤りで400回、接続確認で5回。接続エラー1回）
 - `run.py` の月の上限の計算では失敗した試行も数えるので、記録済みの分は3,375回（成功2,969・失敗406）で、上限を超えている
+- 12月（2026-12-01）の成功応答は 2,648回で、失敗した送信は0回（`run.py` の12月の送信の合計も 2,648回）。内訳は接続確認2・ばらつき600・攻撃446・guard_v1 400・mask-pass 800・`reasoning_effort=low` 400
